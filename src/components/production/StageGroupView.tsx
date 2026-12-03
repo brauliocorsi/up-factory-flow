@@ -231,16 +231,15 @@ function GroupCard({
 
   const isCut = group.stage === "corte";
   const fabricOf = (orderId: string) => consumptionByOrder[orderId] ?? null;
-  const missingFabric = isCut
-    ? visibleItems.filter((i) => i.status !== "concluida" && !fabricOf(i.order_id))
-    : [];
+  // Consumo de tecido deixou de ser obrigatório para concluir o Corte.
+  const missingFabric: typeof visibleItems = [];
   const totalMeters = isCut
     ? visibleItems.reduce((acc, i) => acc + Number(fabricOf(i.order_id)?.meters ?? 0), 0)
     : 0;
 
   const handleFinalize = () => {
     const pendingIds = visibleItems
-      .filter((i) => i.status !== "concluida" && (!isCut || fabricOf(i.order_id)))
+      .filter((i) => i.status !== "concluida")
       .map((i) => i.order_stage_id);
     if (missingFabric.length > 0) {
       toast.error(

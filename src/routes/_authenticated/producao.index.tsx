@@ -847,7 +847,7 @@ function StageCard({ item, canAct, onAction, pending, operatorCode, expectedMinu
   // Encomendas de 1 coli ("Produto completo") continuam na vista antiga.
   const operateByColis = isMultiColiOrder;
   // Corte: só se pode finalizar depois de registar o consumo de tecido.
-  const fabricMissing = item.stage === "corte" && !fabricConsumption;
+  const fabricMissing = false; // consumo de tecido deixou de ser obrigatório (03/12/2026)
   const convergenceReady = item.lines
     ? !!(item.lines.tecido?.ready && item.lines.estrutura?.ready)
     : true;

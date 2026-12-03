@@ -21,6 +21,7 @@ export type Database = {
           identification_mode: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           daily_minutes?: number
           id?: number
@@ -47,6 +48,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           colis: number
           created_at?: string
@@ -98,6 +100,7 @@ export type Database = {
           order_id: string | null
           stage: Database["public"]["Enums"]["production_stage"] | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event: string
@@ -150,6 +153,7 @@ export type Database = {
           stage: Database["public"]["Enums"]["production_stage"] | null
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ended_at: string
@@ -211,6 +215,7 @@ export type Database = {
           structure_code: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -255,16 +260,17 @@ export type Database = {
         Row: {
           event_id: string
           line_id: string
-          payload: Json
+          payload: NonNullable<Json>
           payload_hash: string
           received_at: string
           sale_id: string
           source_system: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           line_id: string
-          payload: Json
+          payload: NonNullable<Json>
           payload_hash: string
           received_at?: string
           sale_id: string
@@ -273,7 +279,7 @@ export type Database = {
         Update: {
           event_id?: string
           line_id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           payload_hash?: string
           received_at?: string
           sale_id?: string
@@ -292,6 +298,7 @@ export type Database = {
           worker_enabled_at: string | null
           worker_enabled_by: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: number
           last_ack_at?: string | null
@@ -335,6 +342,7 @@ export type Database = {
           validated_at: string | null
           validated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customization?: Json | null
@@ -401,10 +409,11 @@ export type Database = {
           next_attempt_at: string
           occurred_at: string
           order_id: string
-          payload: Json
+          payload: NonNullable<Json>
           state: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acked_at?: string | null
           attempts?: number
@@ -420,7 +429,7 @@ export type Database = {
           next_attempt_at?: string
           occurred_at: string
           order_id: string
-          payload: Json
+          payload: NonNullable<Json>
           state?: string
           updated_at?: string
         }
@@ -439,7 +448,7 @@ export type Database = {
           next_attempt_at?: string
           occurred_at?: string
           order_id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           state?: string
           updated_at?: string
         }
@@ -473,6 +482,7 @@ export type Database = {
           structure_type: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -548,6 +558,7 @@ export type Database = {
           supplier_ref: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           collection: string
@@ -602,6 +613,7 @@ export type Database = {
           reverted_by: string | null
           roll_id: string | null
         }
+        ComputedFields: never
         Insert: {
           color_code?: string | null
           created_at?: string
@@ -680,6 +692,7 @@ export type Database = {
           ref_tec: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           color_code?: string | null
@@ -734,6 +747,7 @@ export type Database = {
           supplier_ref: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           color_code?: string | null
@@ -790,6 +804,7 @@ export type Database = {
           status: string
           transferred_at: string | null
         }
+        ComputedFields: never
         Insert: {
           barcode?: string | null
           created_at?: string
@@ -835,6 +850,7 @@ export type Database = {
           to_operator_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           from_operator_id?: string | null
@@ -889,6 +905,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_count?: number
@@ -919,21 +936,22 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          mapping: Json
+          mapping: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          mapping: Json
+          mapping: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
           created_at?: string
           id?: string
-          mapping?: Json
+          mapping?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -950,6 +968,7 @@ export type Database = {
           structure_type: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -993,6 +1012,7 @@ export type Database = {
           model_id: string
           structure_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           model_id: string
@@ -1042,6 +1062,7 @@ export type Database = {
           structure_code: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category_id?: string | null
@@ -1101,6 +1122,7 @@ export type Database = {
           operator_id: string
           stage: Database["public"]["Enums"]["production_stage"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1133,7 +1155,10 @@ export type Database = {
           name: string
           role: string | null
           user_id: string | null
+          assert_operator_is_session: undefined | null
+          assert_picking_actor: undefined | null
         }
+        ComputedFields: "assert_operator_is_session" | "assert_picking_actor"
         Insert: {
           active?: boolean
           code: string
@@ -1174,6 +1199,7 @@ export type Database = {
           started_at: string | null
           status: Database["public"]["Enums"]["stage_status"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           finished_at?: string | null
@@ -1242,6 +1268,7 @@ export type Database = {
           order_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           coli_barcode: string
           coli_name: string
@@ -1291,6 +1318,7 @@ export type Database = {
           status: Database["public"]["Enums"]["stage_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           check_valid?: boolean
           duration_minutes?: number | null
@@ -1358,6 +1386,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1392,6 +1421,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           confirmed_at?: string | null
@@ -1450,6 +1480,7 @@ export type Database = {
           structure_code: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_code: string
           cover_required?: boolean
@@ -1530,6 +1561,7 @@ export type Database = {
           stock_stages: Database["public"]["Enums"]["production_stage"][] | null
           structure_type: string | null
         }
+        ComputedFields: never
         Insert: {
           barcode?: string | null
           code_status?: string | null
@@ -1545,7 +1577,7 @@ export type Database = {
           fabric_type?: string | null
           finishing?: string | null
           gc_code?: string | null
-          gc_code_missing?: boolean | null
+          gc_code_missing?: never
           id?: string
           is_stock_production?: boolean
           is_test?: boolean
@@ -1588,7 +1620,7 @@ export type Database = {
           fabric_type?: string | null
           finishing?: string | null
           gc_code?: string | null
-          gc_code_missing?: boolean | null
+          gc_code_missing?: never
           id?: string
           is_stock_production?: boolean
           is_test?: boolean
@@ -1685,6 +1717,7 @@ export type Database = {
           status: string
           template_item_id: string | null
         }
+        ComputedFields: never
         Insert: {
           check_id: string
           created_at?: string
@@ -1733,6 +1766,7 @@ export type Database = {
           result: string
           template_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           family_code?: string | null
@@ -1789,6 +1823,7 @@ export type Database = {
           sort_order: number
           template_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1823,6 +1858,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category_code: string
@@ -1852,6 +1888,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -1879,6 +1916,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -1908,6 +1946,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -1955,6 +1994,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -1984,6 +2024,7 @@ export type Database = {
           name: string
           synonyms: string[]
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -2011,6 +2052,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -2038,6 +2080,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -2065,6 +2108,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -2096,6 +2140,7 @@ export type Database = {
           sent_to_stage: Database["public"]["Enums"]["production_stage"]
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detected_at_stage: Database["public"]["Enums"]["production_stage"]
@@ -2151,6 +2196,7 @@ export type Database = {
           id: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -2176,6 +2222,7 @@ export type Database = {
           stage: Database["public"]["Enums"]["production_stage"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           id?: string
@@ -2221,6 +2268,7 @@ export type Database = {
           id: string
           operator_id: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           event: string
@@ -2270,6 +2318,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           added_to_stock?: number
           assigned_to_orders?: number
@@ -2337,6 +2386,7 @@ export type Database = {
           structure_code: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category_code?: string | null
@@ -2380,6 +2430,7 @@ export type Database = {
           over_minutes: number
           stage: Database["public"]["Enums"]["production_stage"]
         }
+        ComputedFields: never
         Insert: {
           actual_productive_minutes: number
           created_at?: string
@@ -2425,6 +2476,7 @@ export type Database = {
           updated_at: string
           work_date: string
         }
+        ComputedFields: never
         Insert: {
           operator_id: string
           present?: boolean
@@ -2455,6 +2507,7 @@ export type Database = {
           stage: Database["public"]["Enums"]["production_stage"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           days_before_estofo?: number
           stage: Database["public"]["Enums"]["production_stage"]
@@ -2481,6 +2534,7 @@ export type Database = {
           stage: Database["public"]["Enums"]["production_stage"] | null
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ended_at?: string | null
@@ -2547,6 +2601,7 @@ export type Database = {
           stage: Database["public"]["Enums"]["production_stage"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_code: string
           created_at?: string
@@ -2575,6 +2630,7 @@ export type Database = {
           stage: Database["public"]["Enums"]["production_stage"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_code: string
           created_at?: string
@@ -2607,6 +2663,7 @@ export type Database = {
           structure_code: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_code: string
           created_at?: string
@@ -2639,6 +2696,7 @@ export type Database = {
           open: boolean
           stage: Database["public"]["Enums"]["production_stage"]
         }
+        ComputedFields: never
         Insert: {
           category_code: string
           created_at?: string
@@ -2666,6 +2724,7 @@ export type Database = {
           stage: Database["public"]["Enums"]["production_stage"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2719,6 +2778,7 @@ export type Database = {
           operator_id: string | null
           order_stage_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event: string
@@ -2764,6 +2824,7 @@ export type Database = {
           stage: Database["public"]["Enums"]["production_stage"] | null
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ended_at: string
@@ -2813,6 +2874,7 @@ export type Database = {
           reason: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delta: number
@@ -2843,6 +2905,7 @@ export type Database = {
           structure_code: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_code: string
           coli_name: string
@@ -2871,6 +2934,7 @@ export type Database = {
           sort_order: number
           stage: Database["public"]["Enums"]["production_stage"]
         }
+        ComputedFields: never
         Insert: {
           id?: string
           included?: boolean
@@ -2902,6 +2966,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2936,6 +3001,7 @@ export type Database = {
           supplier_number: string | null
           supplier_ref: string | null
         }
+        ComputedFields: never
         Insert: {
           collection?: string | null
           color?: string | null
@@ -2987,6 +3053,7 @@ export type Database = {
           sla_atual: number | null
           stage: Database["public"]["Enums"]["production_stage"] | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -3019,7 +3086,12 @@ export type Database = {
       }
       assert_office_or_admin: { Args: { _action: string }; Returns: undefined }
       assert_operator_is_session: {
-        Args: { _op: Database["public"]["Tables"]["operators"]["Row"] }
+        Args: {
+          _op: Omit<
+            Database["public"]["Tables"]["operators"]["Row"],
+            Database["public"]["Tables"]["operators"]["ComputedFields"]
+          >
+        }
         Returns: undefined
       }
       assert_order_previous_stages_done_any: {
@@ -3030,7 +3102,12 @@ export type Database = {
         Returns: undefined
       }
       assert_picking_actor: {
-        Args: { _op: Database["public"]["Tables"]["operators"]["Row"] }
+        Args: {
+          _op: Omit<
+            Database["public"]["Tables"]["operators"]["Row"],
+            Database["public"]["Tables"]["operators"]["ComputedFields"]
+          >
+        }
         Returns: undefined
       }
       assert_previous_stages_done: {
@@ -3042,8 +3119,14 @@ export type Database = {
       }
       assert_shell_batch_actor: {
         Args: {
-          _batch: Database["public"]["Tables"]["shell_batches"]["Row"]
-          _op: Database["public"]["Tables"]["operators"]["Row"]
+          _batch: Omit<
+            Database["public"]["Tables"]["shell_batches"]["Row"],
+            Database["public"]["Tables"]["shell_batches"]["ComputedFields"]
+          >
+          _op: Omit<
+            Database["public"]["Tables"]["operators"]["Row"],
+            Database["public"]["Tables"]["operators"]["ComputedFields"]
+          >
         }
         Returns: undefined
       }
@@ -3087,7 +3170,7 @@ export type Database = {
         }
         Returns: Json
       }
-      count_backlog_batches: { Args: never; Returns: Json }
+      count_backlog_batches: { Args: Record<PropertyKey, never>; Returns: Json }
       create_floor_call: {
         Args: {
           _kind: string
@@ -3117,7 +3200,7 @@ export type Database = {
           next_attempt_at: string
           occurred_at: string
           order_id: string
-          payload: Json
+          payload: NonNullable<Json>
           state: string
           updated_at: string
         }[]
@@ -3142,7 +3225,10 @@ export type Database = {
         Args: {
           at: string
           k: string
-          l: Database["public"]["Tables"]["erp_order_links"]["Row"]
+          l: Omit<
+            Database["public"]["Tables"]["erp_order_links"]["Row"],
+            Database["public"]["Tables"]["erp_order_links"]["ComputedFields"]
+          >
         }
         Returns: undefined
       }
@@ -3228,8 +3314,11 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      get_activation_suggestions: { Args: never; Returns: Json }
-      get_backlog: { Args: never; Returns: Json }
+      get_activation_suggestions: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_backlog: { Args: Record<PropertyKey, never>; Returns: Json }
       get_day_stage_orders: {
         Args: {
           _date: string
@@ -3257,7 +3346,10 @@ export type Database = {
           structure_code: string
         }[]
       }
-      get_public_factory_panel: { Args: never; Returns: Json }
+      get_public_factory_panel: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_stage_capacity_load: {
         Args: {
           _from: string
@@ -3294,7 +3386,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      i_am_leader: { Args: never; Returns: boolean }
+      i_am_leader: { Args: Record<PropertyKey, never>; Returns: boolean }
       idle_report_impl: { Args: { _from: string; _to: string }; Returns: Json }
       is_operator_only: { Args: { _user_id: string }; Returns: boolean }
       is_picker_only: { Args: { _user_id: string }; Returns: boolean }
@@ -3341,7 +3433,7 @@ export type Database = {
           structure_type: string
         }[]
       }
-      my_operator_id: { Args: never; Returns: string }
+      my_operator_id: { Args: Record<PropertyKey, never>; Returns: string }
       prev_business_day: { Args: { _d: string }; Returns: string }
       preview_cancel_order: { Args: { _order_id: string }; Returns: Json }
       promote_stage_times: {
@@ -3396,7 +3488,10 @@ export type Database = {
         Args: { _order_id: string }
         Returns: undefined
       }
-      repair_missing_coli_stages: { Args: never; Returns: Json }
+      repair_missing_coli_stages: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       resolve_order_recipe: {
         Args: { _order_id: string }
         Returns: {
@@ -3453,7 +3548,7 @@ export type Database = {
         Returns: number
       }
       shell_needs_grouped: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           available: number
           gross_need: number
