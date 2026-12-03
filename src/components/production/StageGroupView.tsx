@@ -456,11 +456,10 @@ function GroupCard({
                   size="icon"
                   variant="ghost"
                   disabled={
-                    !canAct || pending || it.status === "concluida" ||
-                    (isCut && !fabricOf(it.order_id))
+                    !canAct || pending || it.status === "concluida"
                   }
                   className="size-8 rounded-full text-emerald-700 hover:bg-emerald-500/10"
-                  title={isCut && !fabricOf(it.order_id) ? "Consome o tecido primeiro" : "Concluir peça"}
+                  title="Concluir peça"
                   onClick={() => onFinalize([it.order_stage_id])}
                 >
                   <Check className="size-4" />
