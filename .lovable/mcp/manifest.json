@@ -50,7 +50,8 @@
                 "pendente",
                 "em_producao",
                 "concluida",
-                "cancelada"
+                "cancelada",
+                "em_armazem"
               ],
               "description": "Filtro opcional por estado da encomenda."
             },
@@ -62,6 +63,261 @@
               "description": "Nº máximo de encomendas a devolver (1-100)."
             }
           },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_order",
+        "title": "Ver encomenda",
+        "description": "Mostra uma encomenda (por id ou número) com as suas etapas e volumes.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "order_number": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "create_order",
+        "title": "Criar encomenda",
+        "description": "Cria uma encomenda de produção; as etapas e volumes são criados automaticamente pelo modelo.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "order_number": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Número da encomenda (ex.: 17328-01)."
+            },
+            "product_description": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Nome/descrição do produto."
+            },
+            "model_code": {
+              "type": "string",
+              "description": "Código do modelo (ex.: 123) — liga a encomenda às rotas, tempos e volumes."
+            },
+            "gc_code": {
+              "type": "string",
+              "description": "Código GestãoClick do produto (CAM… 18/21 caracteres ou EAN-13)."
+            },
+            "customer_order": {
+              "type": "string",
+              "description": "Número da encomenda do cliente."
+            },
+            "measure": {
+              "type": "string",
+              "description": "Medida, ex.: 190x140."
+            },
+            "structure_type": {
+              "type": "string",
+              "description": "Código da estrutura (01 Simples, 02 Coxim, 03 Alongada…)."
+            },
+            "fabric_type": {
+              "type": "string"
+            },
+            "fabric_ref": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string"
+            },
+            "finishing": {
+              "type": "string",
+              "enum": [
+                "N",
+                "F"
+              ],
+              "description": "N Normal, F Flutuante."
+            },
+            "laminate_code": {
+              "type": "string",
+              "enum": [
+                "L01",
+                "L02",
+                "L03",
+                "L04",
+                "L05",
+                "L06"
+              ]
+            },
+            "entry_date": {
+              "type": "string",
+              "description": "Data de entrada AAAA-MM-DD."
+            },
+            "due_date": {
+              "type": "string",
+              "description": "Data de saída AAAA-MM-DD."
+            },
+            "priority": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "notes": {
+              "type": "string"
+            },
+            "observation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_number",
+            "product_description"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_order",
+        "title": "Editar encomenda",
+        "description": "Altera os dados de uma encomenda existente (só os campos indicados).",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id da encomenda."
+            },
+            "order_number": {
+              "type": "string",
+              "minLength": 1
+            },
+            "product_description": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Nome/descrição do produto."
+            },
+            "model_code": {
+              "type": "string",
+              "description": "Código do modelo (ex.: 123) — liga a encomenda às rotas, tempos e volumes."
+            },
+            "gc_code": {
+              "type": "string",
+              "description": "Código GestãoClick do produto (CAM… 18/21 caracteres ou EAN-13)."
+            },
+            "customer_order": {
+              "type": "string",
+              "description": "Número da encomenda do cliente."
+            },
+            "measure": {
+              "type": "string",
+              "description": "Medida, ex.: 190x140."
+            },
+            "structure_type": {
+              "type": "string",
+              "description": "Código da estrutura (01 Simples, 02 Coxim, 03 Alongada…)."
+            },
+            "fabric_type": {
+              "type": "string"
+            },
+            "fabric_ref": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string"
+            },
+            "finishing": {
+              "type": "string",
+              "enum": [
+                "N",
+                "F"
+              ],
+              "description": "N Normal, F Flutuante."
+            },
+            "laminate_code": {
+              "type": "string",
+              "enum": [
+                "L01",
+                "L02",
+                "L03",
+                "L04",
+                "L05",
+                "L06"
+              ]
+            },
+            "entry_date": {
+              "type": "string",
+              "description": "Data de entrada AAAA-MM-DD."
+            },
+            "due_date": {
+              "type": "string",
+              "description": "Data de saída AAAA-MM-DD."
+            },
+            "priority": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "notes": {
+              "type": "string"
+            },
+            "observation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "delete_order",
+        "title": "Apagar encomenda",
+        "description": "Apaga definitivamente uma encomenda e as suas etapas e volumes. Só administradores. Confirme com o utilizador antes.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id da encomenda."
+            }
+          },
+          "required": [
+            "id"
+          ],
           "additionalProperties": false,
           "$schema": "http://json-schema.org/draft-07/schema#"
         },

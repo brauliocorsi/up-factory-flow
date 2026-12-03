@@ -1,13 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
-import { defineTool, type ToolContext } from "@lovable.dev/mcp-js";
+import { defineTool } from "@lovable.dev/mcp-js";
+import { supabaseForUser } from "../supabase";
 import { z } from "zod";
-
-function supabaseForUser(ctx: ToolContext) {
-  return createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {
-    global: { headers: { Authorization: `Bearer ${ctx.getToken()}` } },
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-}
 
 export default defineTool({
   name: "list_orders",
@@ -16,7 +9,7 @@ export default defineTool({
     "Lista as encomendas de produção visíveis ao utilizador autenticado, opcionalmente filtradas por estado.",
   inputSchema: {
     status: z
-      .enum(["pendente", "em_producao", "concluida", "cancelada"])
+      .enum(["pendente", "em_producao", "concluida", "cancelada", "em_armazem"])
       .optional()
       .describe("Filtro opcional por estado da encomenda."),
     limit: z.coerce.number().int().min(1).max(100).default(20)
@@ -34,6 +27,8 @@ export default defineTool({
       .order("priority", { ascending: false })
       .order("entry_date", { ascending: true })
       .limit(limit);
+    // pesquisa simples
+
     if (status) q = q.eq("status", status);
     const { data, error } = await q;
     if (error) {
