@@ -120,6 +120,14 @@
               "type": "string",
               "description": "Código do modelo (ex.: 123) — liga a encomenda às rotas, tempos e volumes."
             },
+            "category": {
+              "type": "string",
+              "enum": [
+                "CAM",
+                "SOF"
+              ],
+              "description": "Categoria do modelo: CAM (Camas) ou SOF (Sofás). Necessária porque os códigos de modelo se repetem entre categorias; se faltar, é deduzida do gc_code."
+            },
             "gc_code": {
               "type": "string",
               "description": "Código GestãoClick do produto (CAM… 18/21 caracteres ou EAN-13)."
@@ -223,6 +231,14 @@
             "model_code": {
               "type": "string",
               "description": "Código do modelo (ex.: 123) — liga a encomenda às rotas, tempos e volumes."
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "CAM",
+                "SOF"
+              ],
+              "description": "Categoria do modelo: CAM (Camas) ou SOF (Sofás). Necessária porque os códigos de modelo se repetem entre categorias; se faltar, é deduzida do gc_code."
             },
             "gc_code": {
               "type": "string",
