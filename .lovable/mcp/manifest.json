@@ -11,9 +11,9 @@
   },
   "mcp": {
     "server": {
-      "name": "up-producao-mcp",
+      "name": "up-fabrica",
       "version": "0.1.0",
-      "title": "UP Produção"
+      "title": "UP Fábrica"
     },
     "tools": [
       {

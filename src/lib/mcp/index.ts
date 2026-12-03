@@ -7,8 +7,8 @@ import listOrdersTool from "./tools/list-orders";
 const projectRef = import.meta.env.VITE_SUPABASE_PROJECT_ID ?? "project-ref-unset";
 
 export default defineMcp({
-  name: "up-producao-mcp",
-  title: "UP Produção",
+  name: "up-fabrica",
+  title: "UP Fábrica",
   version: "0.1.0",
   instructions:
     "Ferramentas para consultar encomendas de produção da UP Móveis em nome do utilizador autenticado. Usa `whoami` para verificar sessão e `list_orders` para listar encomendas.",
